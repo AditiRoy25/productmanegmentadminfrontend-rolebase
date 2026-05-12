@@ -16,6 +16,8 @@ const productSchema = new mongoose.Schema(
 
     size: [String],
 
+    color: [String],
+
     price: Number,
 
     stock: Number,

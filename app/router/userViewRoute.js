@@ -23,8 +23,16 @@ router.get(
     "/create-product",
     (req, res) => {
 
+        if (!res.locals.user || res.locals.user.role !== "admin") {
+            return res.redirect("/login");
+        }
+
         res.render(
-            "userUI/createProduct"
+            "userUI/createProduct",
+            {
+                error: req.query.error || null,
+                success: req.query.success || null
+            }
         );
     }
 );

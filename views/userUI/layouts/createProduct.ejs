@@ -93,8 +93,8 @@
                                         <td>
 
                                             <img
-                                                src="/<%= product.image %>"
-                                                alt="<%= product.Name %>"
+                                                src="<%= product.image ? (product.image.startsWith('http') ? product.image : '/' + product.image) : '/images/default.png' %>"
+                                                alt="<%= product.name %>"
                                                 class="rounded"
                                                 width="70"
                                                 height="70"
@@ -112,7 +112,7 @@
                                                 class="mb-0 fw-bold"
                                             >
 
-                                                <%= product.Name %>
+                                                <%= product.name %>
 
                                             </h6>
 

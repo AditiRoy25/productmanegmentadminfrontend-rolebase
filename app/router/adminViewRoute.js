@@ -39,6 +39,39 @@ router.get(
   AdminViewController.products,
 );
 
+// INACTIVE PRODUCTS
+router.get(
+  "/inactive",
+
+  AuthCheck,
+
+  RoleCheck("admin"),
+
+  AdminViewController.inactive,
+);
+
+// TRASH PAGE
+router.get(
+  "/trash",
+
+  AuthCheck,
+
+  RoleCheck("admin"),
+
+  AdminViewController.trash,
+);
+
+// EDIT PRODUCT PAGE
+router.get(
+  "/edit-product/:id",
+
+  AuthCheck,
+
+  RoleCheck("admin"),
+
+  AdminViewController.editProduct,
+);
+
 // 404
 router.get("/404", AdminViewController.notFound);
 

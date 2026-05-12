@@ -37,6 +37,41 @@
 
             </div>
 
+            <% if(typeof user !== 'undefined' && user && user.role === "admin"){ %>
+
+                <div class="d-flex gap-2">
+
+                    <a
+                        href="/create-product"
+                        class="btn btn-warning"
+                    >
+
+                        + Create Product
+
+                    </a>
+
+                    <a
+                        href="/admin/inactive"
+                        class="btn btn-secondary"
+                    >
+
+                        Deactivated
+
+                    </a>
+
+                    <a
+                        href="/admin/trash"
+                        class="btn btn-danger"
+                    >
+
+                        Trash
+
+                    </a>
+
+                </div>
+
+            <% } %>
+
         </div>
 
         <!-- TABLE CARD -->
@@ -65,9 +100,11 @@
 
                                 <th>Price</th>
 
+                                <th>Stock</th>
+
                                 <th>Status</th>
 
-                                <th>Details</th>
+                                <th>Actions</th>
 
                             </tr>
 
@@ -93,8 +130,8 @@
                                         <td>
 
                                             <img
-                                                src="/<%= product.image %>"
-                                                alt="<%= product.Name %>"
+                                                src="<%= product.image ? (product.image.startsWith('http') ? product.image : '/' + product.image) : '/images/default.png' %>"
+                                                alt="<%= product.name %>"
                                                 class="rounded"
                                                 width="70"
                                                 height="70"
@@ -112,7 +149,7 @@
                                                 class="mb-0 fw-bold"
                                             >
 
-                                                <%= product.Name %>
+                                                <%= product.name %>
 
                                             </h6>
 
@@ -144,34 +181,28 @@
 
                                         </td>
 
-                                        <!-- STATUS -->
+                                        <!-- STOCK -->
                                         <td>
 
-                                            <% if(product.status === "active"){ %>
-
-                                                <span
-                                                    class="badge bg-success"
-                                                >
-
-                                                    Active
-
-                                                </span>
-
-                                            <% } else { %>
-
-                                                <span
-                                                    class="badge bg-danger"
-                                                >
-
-                                                    Inactive
-
-                                                </span>
-
-                                            <% } %>
+                                            <%= product.stock || 0 %>
 
                                         </td>
 
-                                        <!-- DETAILS -->
+                                        <!-- STATUS -->
+                                        <td>
+
+                                            <span
+                                                class="badge <%= product.status === 'active' ? 'bg-success' : 'bg-danger' %>"
+                                                id="status-badge-<%= product._id %>"
+                                            >
+
+                                                <%= product.status %>
+
+                                            </span>
+
+                                        </td>
+
+                                        <!-- ACTIONS -->
                                         <td>
 
                                             <a
@@ -182,6 +213,38 @@
                                                 View
 
                                             </a>
+
+                                            <% if(typeof user !== 'undefined' && user && user.role === "admin"){ %>
+
+                                                <button
+                                                    class="btn btn-sm <%= product.status === 'active' ? 'btn-warning' : 'btn-success' %> mt-1"
+                                                    onclick="toggleStatus('<%= product._id %>')"
+                                                    id="toggle-btn-<%= product._id %>"
+                                                >
+
+                                                    <%= product.status === 'active' ? 'Deactivate' : 'Activate' %>
+
+                                                </button>
+
+                                                <a
+                                                    href="/admin/edit-product/<%= product._id %>"
+                                                    class="btn btn-sm btn-primary mt-1"
+                                                >
+
+                                                    Edit
+
+                                                </a>
+
+                                                <button
+                                                    class="btn btn-sm btn-danger mt-1"
+                                                    onclick="deleteProduct('<%= product._id %>')"
+                                                >
+
+                                                    Trash
+
+                                                </button>
+
+                                            <% } %>
 
                                         </td>
 
@@ -194,7 +257,7 @@
                                 <tr>
 
                                     <td
-                                        colspan="7"
+                                        colspan="8"
                                         class="text-center text-muted py-4"
                                     >
 
@@ -220,6 +283,30 @@
 
     <!-- FOOTER -->
     <%- include('layouts/footer') %>
+
+    <script>
+        function toggleStatus(id) {
+            if (!confirm('Toggle status for this product?')) return;
+            fetch('/api/products/status/' + id, { method: 'PUT' })
+                .then(function(r) { return r.json(); })
+                .then(function(res) {
+                    if (res.success) { location.reload(); }
+                    else { alert('Error: ' + res.message); }
+                })
+                .catch(function(err) { alert('Error: ' + err.message); });
+        }
+
+        function deleteProduct(id) {
+            if (!confirm('Move this product to trash?')) return;
+            fetch('/api/products/delete/' + id, { method: 'DELETE' })
+                .then(function(r) { return r.json(); })
+                .then(function(res) {
+                    if (res.success) { location.reload(); }
+                    else { alert('Error: ' + res.message); }
+                })
+                .catch(function(err) { alert('Error: ' + err.message); });
+        }
+    </script>
 
 </body>
 

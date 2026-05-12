@@ -23,9 +23,9 @@
                 <div class="card shadow border-0">
 
                     <img
-                        src="/<%= product.image %>"
+                        src="<%= product.image ? (product.image.startsWith('http') ? product.image : '/' + product.image) : '/images/default.png' %>"
                         class="img-fluid rounded"
-                        alt="<%= product.Name %>"
+                        alt="<%= product.name %>"
                         style="
                             height: 500px;
                             object-fit: cover;
@@ -41,7 +41,7 @@
 
                 <h1 class="fw-bold mb-3">
 
-                    <%= product.Name %>
+                    <%= product.name %>
 
                 </h1>
 
@@ -60,7 +60,7 @@
 
                 <p class="lead">
 
-                    <%= product.desc %>
+                    <%= product.description %>
 
                 </p>
 

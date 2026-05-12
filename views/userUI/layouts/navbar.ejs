@@ -142,7 +142,7 @@
 
                             <!-- PROFILE IMAGE -->
                             <img
-                                src="/<%= user.image || 'images/default.png' %>"
+                                src="<%= user.image ? (user.image.startsWith('http') ? user.image : '/' + user.image) : '/images/default.png' %>"
                                 alt="profile"
                                 width="40"
                                 height="40"

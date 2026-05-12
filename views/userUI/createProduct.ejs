@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <%- include('layouts/head') %>
+
+    <title>Create Product</title>
+
+</head>
+
+<body class="bg-light">
+
+    <%- include('layouts/navbar') %>
+
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-8 col-lg-7">
+
+                <div class="card shadow border-0">
+
+                    <div class="card-body p-5">
+
+                        <h2 class="text-center fw-bold mb-4">
+
+                            Create Product
+
+                        </h2>
+
+                        <% if(typeof error !== 'undefined' && error){ %>
+
+                            <div class="alert alert-danger">
+
+                                <%= error %>
+
+                            </div>
+
+                        <% } %>
+
+                        <% if(typeof success !== 'undefined' && success){ %>
+
+                            <div class="alert alert-success">
+
+                                <%= success %>
+
+                            </div>
+
+                        <% } %>
+
+                        <form
+                            action="/api/products/create"
+                            method="POST"
+                            enctype="multipart/form-data"
+                        >
+
+                            <!-- NAME -->
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Product Name <span class="text-danger">*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="name"
+                                    class="form-control"
+                                    placeholder="Enter product name"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- DESCRIPTION -->
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Description
+                                </label>
+
+                                <textarea
+                                    name="description"
+                                    class="form-control"
+                                    rows="3"
+                                    placeholder="Enter product description"
+                                ></textarea>
+
+                            </div>
+
+                            <!-- PRICE & STOCK ROW -->
+                            <div class="row">
+
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label">
+                                        Price <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        name="price"
+                                        class="form-control"
+                                        placeholder="Enter price"
+                                        step="0.01"
+                                        min="0"
+                                        required
+                                    >
+
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label">
+                                        Stock
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        name="stock"
+                                        class="form-control"
+                                        placeholder="Enter stock quantity"
+                                        min="0"
+                                    >
+
+                                </div>
+
+                            </div>
+
+                            <!-- CATEGORY -->
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Category
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="category"
+                                    class="form-control"
+                                    placeholder="Enter category"
+                                >
+
+                            </div>
+
+                            <!-- SIZE & COLOR ROW -->
+                            <div class="row">
+
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label">
+                                        Size <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="size"
+                                        class="form-control"
+                                        placeholder="e.g. S, M, L, XL"
+                                        required
+                                    >
+
+                                    <div class="form-text">
+                                        Comma-separated for multiple sizes
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label">
+                                        Color <span class="text-danger">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="color"
+                                        class="form-control"
+                                        placeholder="e.g. Red, Blue, Black"
+                                        required
+                                    >
+
+                                    <div class="form-text">
+                                        Comma-separated for multiple colors
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- IMAGE -->
+                            <div class="mb-4">
+
+                                <label class="form-label">
+                                    Product Image
+                                </label>
+
+                                <input
+                                    type="file"
+                                    name="image"
+                                    class="form-control"
+                                    accept="image/png,image/jpeg,image/jpg,image/gif,image/bmp"
+                                >
+
+                            </div>
+
+                            <!-- BUTTONS -->
+                            <div class="d-flex gap-2">
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-warning w-100"
+                                >
+
+                                    Create Product
+
+                                </button>
+
+                                <a
+                                    href="/products"
+                                    class="btn btn-outline-dark w-100"
+                                >
+
+                                    Cancel
+
+                                </a>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <%- include('layouts/footer') %>
+
+</body>
+
+</html>

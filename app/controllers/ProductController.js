@@ -11,8 +11,8 @@ class ProductController {
         try {
 
             let {
-                Name,
-                desc,
+                name,
+                description,
                 price,
                 size,
                 color,
@@ -21,11 +21,8 @@ class ProductController {
                 status
             } = req.body;
 
-            if (!Name || !price || !size || !color) {
-                return res.status(400).json({
-                    success: false,
-                    message: "Required fields missing"
-                });
+            if (!name || !price || !size || !color) {
+                return res.redirect("/create-product?error=Required+fields+missing");
             }
 
             let imageUrl = "";
@@ -59,13 +56,13 @@ class ProductController {
 
             const product = new Product({
 
-                Name,
+                name,
 
-                slug: slugify(Name, {
+                slug: slugify(name, {
                     lower: true
                 }),
 
-                desc,
+                description,
 
                 price,
 
@@ -81,7 +78,7 @@ class ProductController {
 
                 image: imageUrl,
 
-                userId: req.user.id
+                createdBy: req.user.id
             });
 
             const saved = await product.save();
@@ -96,10 +93,7 @@ class ProductController {
 
         } catch (err) {
 
-            res.status(500).json({
-                success: false,
-                message: err.message
-            });
+            res.redirect("/create-product?error=" + encodeURIComponent(err.message));
         }
     }
 
@@ -125,7 +119,7 @@ class ProductController {
                 query.$or = [
 
                     {
-                        Name: {
+                        name: {
                             $regex: req.query.search,
                             $options: "i"
                         }
@@ -236,7 +230,7 @@ class ProductController {
             }
 
             // owner check
-            if (product.userId.toString() !== req.user.id) {
+            if (product.createdBy.toString() !== req.user.id) {
 
                 return res.status(403).json({
                     success: false,
@@ -245,8 +239,8 @@ class ProductController {
             }
 
             const fields = [
-                "Name",
-                "desc",
+                "name",
+                "description",
                 "price",
                 "size",
                 "color",
@@ -263,9 +257,9 @@ class ProductController {
             });
 
             // slug update
-            if (req.body.Name) {
+            if (req.body.name) {
 
-                product.slug = slugify(req.body.Name, {
+                product.slug = slugify(req.body.name, {
                     lower: true
                 });
             }
@@ -339,7 +333,7 @@ class ProductController {
                 });
             }
 
-            if (product.userId.toString() !== req.user.id) {
+            if (product.createdBy.toString() !== req.user.id) {
 
                 return res.status(403).json({
                     success: false,
