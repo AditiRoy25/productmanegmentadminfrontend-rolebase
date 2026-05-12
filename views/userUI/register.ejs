@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <%- include('layouts/head') %>
+
+    <title>Register</title>
+
+</head>
+
+<body class="bg-light">
+
+    <%- include('layouts/navbar') %>
+
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-7 col-lg-6">
+
+                <div class="card shadow border-0">
+
+                    <div class="card-body p-5">
+
+                        <h2
+                            class="text-center fw-bold mb-4"
+                        >
+
+                            Create Account
+
+                        </h2>
+
+
+                        <% if(typeof error !== 'undefined'){ %>
+
+    <div class="alert alert-danger">
+
+        <%= error %>
+
+    </div>
+
+<% } %>
+
+                        <form
+                            action="/v1/auth/register"
+                            method="POST"
+                            enctype="multipart/form-data"
+                        >
+
+                            <!-- NAME -->
+                            <div class="mb-3">
+
+                                <label
+                                    class="form-label"
+                                >
+                                    Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="name"
+                                    class="form-control"
+                                    placeholder="Enter name"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- EMAIL -->
+                            <div class="mb-3">
+
+                                <label
+                                    class="form-label"
+                                >
+                                    Email
+                                </label>
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    class="form-control"
+                                    placeholder="Enter email"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- PHONE -->
+                            <div class="mb-3">
+
+                                <label
+                                    class="form-label"
+                                >
+                                    Phone
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="phone"
+                                    class="form-control"
+                                    placeholder="Enter phone"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- PASSWORD -->
+                            <div class="mb-3">
+
+                                <label
+                                    class="form-label"
+                                >
+                                    Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    name="password"
+                                    class="form-control"
+                                    placeholder="Enter password"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- IMAGE -->
+                            <div class="mb-4">
+
+                                <label
+                                    class="form-label"
+                                >
+                                    Profile Image
+                                </label>
+
+                                <input
+                                    type="file"
+                                    name="image"
+                                    class="form-control"
+                                >
+
+                            </div>
+
+                            <!-- BUTTON -->
+                            <button
+                                type="submit"
+                                class="btn btn-warning w-100"
+                            >
+
+                                Register
+
+                            </button>
+
+                        </form>
+
+                        <p
+                            class="text-center mt-4 mb-0"
+                        >
+
+                            Already have an account?
+
+                            <a
+                                href="/login"
+                                class="text-decoration-none"
+                            >
+
+                                Login
+
+                            </a>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <%- include('layouts/footer') %>
+
+</body>
+
+</html>

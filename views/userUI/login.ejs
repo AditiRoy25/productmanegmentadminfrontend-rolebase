@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <%- include('layouts/head') %>
+
+    <title>Login</title>
+
+</head>
+
+<body class="bg-light">
+
+    <%- include('layouts/navbar') %>
+
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-6 col-lg-5">
+
+                <div class="card shadow border-0">
+
+                    <div class="card-body p-5">
+
+                        <h2
+                            class="text-center fw-bold mb-4"
+                        >
+
+                            Login
+
+                        </h2>
+<% if(typeof error !== 'undefined'){ %>
+
+    <div class="alert alert-danger">
+
+        <%= error %>
+
+    </div>
+
+<% } %>
+                        <form
+                            action="/v1/auth/login"
+                            method="POST"
+                        >
+
+                            <!-- EMAIL -->
+                            <div class="mb-3">
+
+                                <label
+                                    class="form-label"
+                                >
+                                    Email
+                                </label>
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    class="form-control"
+                                    placeholder="Enter email"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- PASSWORD -->
+                            <div class="mb-4">
+
+                                <label
+                                    class="form-label"
+                                >
+                                    Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    name="password"
+                                    class="form-control"
+                                    placeholder="Enter password"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- BUTTON -->
+                            <button
+                                type="submit"
+                                class="btn btn-dark w-100"
+                            >
+
+                                Login
+
+                            </button>
+
+                        </form>
+
+                        <p
+                            class="text-center mt-4 mb-0"
+                        >
+
+                            Don't have an account?
+
+                            <a
+                                href="/register"
+                                class="text-decoration-none"
+                            >
+
+                                Register
+
+                            </a>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <%- include('layouts/footer') %>
+
+</body>
+
+</html>

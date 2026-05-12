@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <%- include('layouts/head') %>
+
+    <title>Home</title>
+
+</head>
+
+<body class="bg-light">
+
+    <!-- NAVBAR -->
+    <%- include('layouts/navbar') %>
+
+    <!-- HERO SECTION -->
+    <section class="bg-dark text-white py-5">
+
+        <div class="container text-center">
+
+            <h1 class="display-4 fw-bold">
+
+                Welcome To Product Store
+
+            </h1>
+
+            <p class="lead mt-3">
+
+                Explore amazing products with
+                best quality and price.
+
+            </p>
+
+            <a
+                href="/products"
+                class="btn btn-warning btn-lg mt-3"
+            >
+
+                Shop Now
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="py-5">
+
+        <div class="container">
+
+            <div
+                class="d-flex justify-content-between align-items-center mb-4"
+            >
+
+                <h2 class="fw-bold">
+
+                    Latest Products
+
+                </h2>
+
+                <a
+                    href="/products"
+                    class="btn btn-dark"
+                >
+
+                    View All
+
+                </a>
+
+            </div>
+
+            <div class="row">
+
+                <% products.forEach(product => { %>
+
+                    <div class="col-md-4 col-lg-3 mb-4">
+
+                        <div
+                            class="card h-100 shadow-sm border-0"
+                        >
+
+                            <!-- PRODUCT IMAGE -->
+                            <img
+                                src="/<%= product.image %>"
+                                class="card-img-top"
+                                alt="<%= product.Name %>"
+                                style="
+                                    height: 250px;
+                                    object-fit: cover;
+                                "
+                            >
+
+                            <!-- CARD BODY -->
+                            <div class="card-body d-flex flex-column">
+
+                                <h5 class="card-title fw-bold">
+
+                                    <%= product.Name %>
+
+                                </h5>
+
+                                <p
+                                    class="text-muted small"
+                                >
+
+                                    <%= product.category || "Product" %>
+
+                                </p>
+
+                                <h4 class="text-success mb-3">
+
+                                    ₹ <%= product.price %>
+
+                                </h4>
+
+                                <!-- BUTTON -->
+                                <a
+                                    href="/products/<%= product._id %>"
+                                    class="btn btn-dark mt-auto"
+                                >
+
+                                    View Details
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                <% }) %>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <%- include('layouts/footer') %>
+
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <%- include('layouts/head') %>
+
+    <title>Product Details</title>
+
+</head>
+
+<body class="bg-light">
+
+    <%- include('layouts/navbar') %>
+
+    <div class="container py-5">
+
+        <div class="row g-5">
+
+            <!-- IMAGE -->
+            <div class="col-md-6">
+
+                <div class="card shadow border-0">
+
+                    <img
+                        src="/<%= product.image %>"
+                        class="img-fluid rounded"
+                        alt="<%= product.Name %>"
+                        style="
+                            height: 500px;
+                            object-fit: cover;
+                        "
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- DETAILS -->
+            <div class="col-md-6">
+
+                <h1 class="fw-bold mb-3">
+
+                    <%= product.Name %>
+
+                </h1>
+
+                <p class="text-muted">
+
+                    Category:
+                    <%= product.category %>
+
+                </p>
+
+                <h2 class="text-success mb-4">
+
+                    ₹ <%= product.price %>
+
+                </h2>
+
+                <p class="lead">
+
+                    <%= product.desc %>
+
+                </p>
+
+                <!-- EXTRA INFO -->
+                <div class="mt-4">
+
+                    <p>
+
+                        <strong>Stock:</strong>
+
+                        <%= product.stock %>
+
+                    </p>
+
+                    <p>
+
+                        <strong>Status:</strong>
+
+                        <%= product.status %>
+
+                    </p>
+
+                </div>
+
+                <!-- BUTTONS -->
+                <div class="mt-4 d-flex gap-3">
+
+                    <a
+                        href="/products"
+                        class="btn btn-outline-dark"
+                    >
+
+                        Back
+
+                    </a>
+
+                    <button
+                        class="btn btn-warning"
+                    >
+
+                        Add To Cart
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <%- include('layouts/footer') %>
+
+</body>
+
+</html>
